@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEQUENCE_27_DEC // Happy Birthday Bhaiya</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Space Grotesk, JetBrains Mono & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        bioDark: '#070b14',
+                        bioCard: 'rgba(13, 21, 38, 0.72)',
+                        bioCyan: '#00f5d4',
+                        bioBlue: '#00bbf9',
+                        bioGold: '#ffd166',
+                        bioPurple: '#9b5de5',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': {transform: 'translateY(0px)'},
+                            '50%': {transform: 'translateY(-10px)'},
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar & Core Base Styles */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #070b14;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 245, 212, 0.25);
+            border-radius: 9999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 245, 212, 0.5);
+        }
+
+        body {
+            background-color: #070b14;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Lab Grid Overlay */
+        .bio-grid-bg {
+            background-size: 44px 44px;
+            background-image:
+                linear-gradient(to right, rgba(0, 245, 212, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 187, 249, 0.035) 1px, transparent 1px);
+        }
+
+        /* Glassmorphism Card */
+        .glass-panel {
+            background: linear-gradient(145deg, rgba(16, 26, 46, 0.76) 0%, rgba(9, 15, 28, 0.85) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 245, 212, 0.16);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+
+        .glass-panel-gold {
+            background: linear-gradient(145deg, rgba(24, 24, 36, 0.8) 0%, rgba(11, 16, 29, 0.88) 100%);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 209, 102, 0.28);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 30px rgba(255, 209, 102, 0.07);
+        }
+
+        /* Audio Visualizer Bars */
+        @keyframes eqBar {
+
+            0%,
+            100% {
+                height: 22%;
+            }
+
+            50% {
+                height: 100%;
+            }
+        }
+
+        .eq-bar {
+            animation: eqBar 0.9s ease-in-out infinite;
+        }
+
+        .eq-paused .eq-bar {
+            animation-play-state: paused;
+            height: 25% !important;
+            transition: height 0.3s ease;
+        }
+
+        /* Glowing Text Utility */
+        .text-glow-cyan {
+            text-shadow: 0 0 24px rgba(0, 245, 212, 0.45);
+        }
+
+        .text-glow-gold {
+            text-shadow: 0 0 24px rgba(255, 209, 102, 0.4);
+        }
+
+        /* Photo Frame Hover Glow */
+        .photo-card {
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.4s ease;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(0, 245, 212, 0.55);
+            box-shadow: 0 18px 40px -10px rgba(0, 245, 212, 0.22);
+        }
+
+        /* Codon Pill Active State */
+        .codon-btn.active {
+            background: linear-gradient(135deg, rgba(0, 245, 212, 0.22), rgba(0, 187, 249, 0.22));
+            border-color: #00f5d4;
+            box-shadow: 0 0 20px rgba(0, 245, 212, 0.25);
+        }
+    </style>
+</head>
+
+<body class="bio-grid-bg antialiased selection:bg-bioCyan/30 selection:text-bioCyan">
+
+    <!-- Background Interactive DNA & Particle Canvas -->
+    <canvas id="dnaCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+    <!-- Foreground Confetti Celebration Canvas -->
+    <canvas id="confettiCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+    <!-- Initial Sleek Genome Unlock Overlay (Ensures clean Web Audio Melody start) -->
+    <div id="entryOverlay"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-[#050811]/95 backdrop-blur-xl px-4 transition-opacity duration-700">
+        <div class="max-w-lg w-full glass-panel rounded-3xl p-8 sm:p-10 text-center relative overflow-hidden">
+            <!-- Decorative Corner Markers -->
+            <div class="absolute top-4 left-4 w-3 h-3 border-t-2 border-l-2 border-bioCyan/60 rounded-tl"></div>
+            <div class="absolute top-4 right-4 w-3 h-3 border-t-2 border-r-2 border-bioCyan/60 rounded-tr"></div>
+            <div class="absolute bottom-4 left-4 w-3 h-3 border-b-2 border-l-2 border-bioGold/60 rounded-bl"></div>
+            <div class="absolute bottom-4 right-4 w-3 h-3 border-b-2 border-r-2 border-bioGold/60 rounded-br"></div>
+
+            <!-- Animated DNA Helix Icon -->
+            <div
+                class="mx-auto w-16 h-16 rounded-2xl bg-bioCyan/10 border border-bioCyan/30 flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(0,245,212,0.2)]">
+                <svg class="w-9 h-9 text-bioCyan animate-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 15c6.667-6 13.333 0 20-6" />
+                    <path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993" />
+                    <path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993" />
+                    <path d="m17 6-2.5-2.5" />
+                    <path d="m14 8-1-1" />
+                    <path d="m7 18 2.5 2.5" />
+                    <path d="m3.5 14.5.5.5" />
+                    <path d="m20 9 .5.5" />
+                    <path d="m6.5 12.5 1 1" />
+                    <path d="m16.5 10.5 1 1" />
+                    <path d="m10 16 1.5 1.5" />
+                </svg>
+            </div>
+
+            <div
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bioCyan/10 border border-bioCyan/25 text-bioCyan font-mono text-xs mb-4">
+                <span class="w-2 h-2 rounded-full bg-bioCyan animate-ping"></span>
+                ENCRYPTED_WISH // TARGET: 27_DEC
+            </div>
+
+            <h1 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight mb-3">
+                Sequence Ready for <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-bioCyan via-bioBlue to-bioGold">Bhaiya</span>
+            </h1>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-8">
+                A custom genomic tribute crafted for the best brother and Bioinformatician. Turn up your sound for an
+                instrumental music-box melody.
+            </p>
+
+            <button id="unlockBtn"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-bioCyan to-bioBlue text-slate-950 font-display font-bold text-base tracking-wide shadow-[0_0_30px_rgba(0,245,212,0.4)] hover:shadow-[0_0_45px_rgba(0,245,212,0.65)] hover:scale-[1.02] active:scale-[0.99] transition-all cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z" />
+                </svg>
+                Initialize Sequence & Melody
+            </button>
+
+            <p class="mt-4 font-mono text-[11px] text-slate-400">
+                AUDIO_MODE: PURE_INSTRUMENTAL_SYNTH // NO_VOCALS
+            </p>
+        </div>
+    </div>
+
+    <!-- Floating Top Navigation & Synthesizer Audio Bar -->
+    <header class="sticky top-0 z-40 px-4 sm:px-6 pt-4">
+        <nav
+            class="max-w-6xl mx-auto glass-panel rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand / Sequence Tag -->
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-9 h-9 rounded-xl bg-gradient-to-br from-bioCyan/20 to-bioBlue/20 border border-bioCyan/40 flex items-center justify-center text-bioCyan font-mono font-bold text-sm">
+                    27
+                </div>
+                <div>
+                    <div class="font-mono text-xs text-bioCyan tracking-wider flex items-center gap-1.5">
+                        <span>CHR_27:DEC</span>
+                        <span class="text-slate-500">|</span>
+                        <span class="text-bioGold">BIOINFORMATICIAN</span>
+                    </div>
+                    <div class="font-display font-bold text-sm text-white">Bhaiya's Birthday Edition</div>
+                </div>
+            </div>
+
+            <!-- Melody Synthesizer Controller (Melody Only) -->
+            <div
+                class="flex items-center gap-2 sm:gap-3 bg-slate-950/60 border border-slate-800/90 rounded-xl px-3 py-1.5">
+                <!-- Animated Equalizer -->
+                <div id="eqVisualizer" class="eq-paused flex items-end gap-[3px] h-4 w-5 px-0.5"
+                    title="Instrumental Birthday Melody">
+                    <span class="eq-bar w-1 bg-bioCyan rounded-full" style="animation-delay: 0.0s"></span>
+                    <span class="eq-bar w-1 bg-bioGold rounded-full" style="animation-delay: 0.25s"></span>
+                    <span class="eq-bar w-1 bg-bioBlue rounded-full" style="animation-delay: 0.45s"></span>
+                    <span class="eq-bar w-1 bg-bioCyan rounded-full" style="animation-delay: 0.15s"></span>
+                </div>
+
+                <span id="melodyStatusText" class="hidden md:inline font-mono text-xs text-slate-300">
+                    Melody: Paused
+                </span>
+
+                <button id="toggleAudioBtn"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-bioCyan/15 hover:bg-bioCyan/25 border border-bioCyan/40 text-bioCyan font-mono text-xs font-semibold transition cursor-pointer"
+                    title="Play or Pause Instrumental Melody">
+                    <span id="playIcon">▶ Play</span>
+                </button>
+
+                <!-- Volume Slider -->
+                <div class="hidden sm:flex items-center gap-1.5 pl-1 border-l border-slate-800">
+                    <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07" />
+                    </svg>
+                    <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.55"
+                        aria-label="Melody Volume"
+                        class="w-16 accent-[#00f5d4] cursor-pointer h-1 bg-slate-700 rounded-lg">
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-24 space-y-20 sm:space-y-28">
+
+        <!-- 1. HERO SECTION -->
+        <section class="text-center pt-4 sm:pt-8 space-y-6">
+            <!-- Terminal Sequence Pill -->
+            <div
+                class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full glass-panel border-bioCyan/30 font-mono text-xs sm:text-sm text-bioCyan">
+                <span class="text-bioGold font-bold">&gt;</span>
+                <span>SEQUENCE_ID: <strong class="text-white">BHAIYA_27_DEC</strong></span>
+                <span class="text-slate-500">//</span>
+                <span class="text-emerald-400">STATUS: LEGENDARY</span>
+            </div>
+
+            <!-- Main Display Title -->
+            <div class="space-y-3 max-w-4xl mx-auto">
+                <h1
+                    class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.1]">
+                    Happy Birthday, <br class="sm:hidden">
+                    <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-bioCyan via-bioBlue to-bioGold text-glow-cyan">Bhaiya!</span>
+                </h1>
+                <p class="max-w-2xl mx-auto text-slate-300 text-base sm:text-lg leading-relaxed">
+                    Decoding life’s most complex algorithms by day, and inspiring everyone around you every single day.
+                    Celebrating <span class="text-bioGold font-semibold">December 27</span>—the day our favorite
+                    scientist &amp; big brother was born.
+                </p>
+            </div>
+
+            <!-- Stylized DNA Base-Pair Banner -->
+            <div class="max-w-2xl mx-auto glass-panel rounded-2xl p-4 sm:p-5">
+                <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-2 px-1">
+                    <span>5' — GENOMIC_SIGNATURE</span>
+                    <span class="text-bioGold">LOCUS: DEC_27</span>
+                    <span>3'</span>
+                </div>
+                <div id="heroDnaSequence"
+                    class="grid grid-cols-9 gap-1.5 sm:gap-2 font-mono text-xs sm:text-sm font-bold">
+                    <!-- Populated dynamically with glowing A-T / C-G pairs -->
+                </div>
+            </div>
+
+            <!-- Live Countdown & Celebration CTA Row -->
+            <!-- <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+                Live Countdown Badge
+                <div id="countdownBox" class="glass-panel-gold rounded-2xl px-5 py-3 flex items-center gap-4">
+                    <div class="text-left">
+                        <div class="font-mono text-[10px] uppercase tracking-widest text-bioGold">December 27 Telemetry
+                        </div>
+                        <div id="countdownDisplay" class="font-mono text-sm sm:text-base font-bold text-white">
+                            Calculating Sequence...
+                        </div>
+                    </div>
+                </div>
+
+                Trigger Confetti / Run Simulation Button
+                <button id="celebrateBtn"
+                    class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-bioGold to-amber-400 text-slate-950 font-display font-bold text-sm sm:text-base shadow-[0_0_25px_rgba(255,209,102,0.35)] hover:shadow-[0_0_40px_rgba(255,209,102,0.6)] hover:scale-[1.03] active:scale-[0.98] transition-all flex items-center gap-2 cursor-pointer">
+                    <span>✨ Run Birthday Simulation</span>
+                </button>
+            </div> -->
+        </section>
+
+        <!-- 2. 6-PHOTO MEMORY SEQUENCE GALLERY -->
+        <section id="gallerySection" class="space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800/80 pb-6">
+                <div>
+                    <div class="font-mono text-xs text-bioCyan uppercase tracking-widest mb-1">
+                        // VISUAL_ARCHIVE_06_FRAMES
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-white">
+                        Memory Sequence: <span class="text-bioGold">6 Frames</span>
+                    </h2>
+                    <p class="text-slate-400 text-sm mt-1">
+                        Click any frame to inspect in full screen, or click any title/subtitle to customize captions
+                        inline.
+                    </p>
+                </div>
+
+                <div
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900/80 border border-bioCyan/30 font-mono text-xs text-bioCyan">
+                    <span class="w-2 h-2 rounded-full bg-bioGold animate-pulse"></span>
+                    <span>ALIGNED_READS: 6 / 6</span>
+                </div>
+            </div>
+
+            <!-- Balanced 3x2 Responsive Grid for 6 Photos -->
+            <div id="photoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cards rendered dynamically from MEMORIES config -->
+            </div>
+        </section>
+
+        <!-- 3. INTERACTIVE CODON DECODER & HEARTFELT LETTER -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+            <!-- Left Column: Interactive Genome Trait Decoder (6 cols) -->
+            <div class="lg:col-span-6 glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                <div class="space-y-2">
+                    <div class="inline-flex items-center gap-2 font-mono text-xs text-bioCyan">
+                        <span class="w-2 h-2 rounded-full bg-bioCyan"></span>
+                        INTERACTIVE_CODON_TRANSLATOR
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+                        Decode Bhaiya's Genome
+                    </h2>
+                    <p class="text-slate-400 text-sm">
+                        Select a triplet codon below to translate Bhaiya’s core phenotypes.
+                    </p>
+                </div>
+
+                <!-- Codon Selector Pills -->
+                <div id="codonGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Translation Output Terminal -->
+                <div
+                    class="rounded-2xl bg-slate-950/80 border border-bioCyan/25 p-5 space-y-2 relative overflow-hidden">
+                    <div class="flex items-center justify-between font-mono text-xs text-slate-400">
+                        <span id="codonHeaderTag">CODON: ATG [START]</span>
+                        <span class="text-bioGold">CONFIDENCE: 99.99%</span>
+                    </div>
+                    <h3 id="codonTitle" class="font-display text-xl sm:text-2xl font-bold text-bioCyan">
+                        Always The Guide
+                    </h3>
+                    <p id="codonDescription" class="text-slate-300 text-sm leading-relaxed">
+                        Just like the universal start codon ATG initiates every protein synthesis, your guidance kicks
+                        off every great decision in our lives.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Column: Heartfelt Birthday Tribute Card (6 cols) -->
+            <div
+                class="lg:col-span-6 glass-panel-gold rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                <!-- Subtle Helix Watermark SVG -->
+                <svg class="absolute -right-8 -bottom-8 w-52 h-52 text-bioGold/5 pointer-events-none"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <path
+                        d="M2 15c6.667-6 13.333 0 20-6M9 22c1.798-1.998 2.518-3.995 2.807-5.993M15 2c-1.798 1.998-2.518 3.995-2.807 5.993" />
+                </svg>
+
+                <div class="space-y-5 relative z-10">
+                    <div class="flex items-center justify-between">
+                        <span
+                            class="px-3 py-1 rounded-full bg-bioGold/15 border border-bioGold/30 text-bioGold font-mono text-xs">
+                            27 DECEMBER // TRIBUTE_LOG
+                        </span>
+                        <span class="font-mono text-xs text-slate-400">v27.12</span>
+                    </div>
+
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white leading-snug">
+                        To the Mind That Maps Genomes &amp; the Heart That Anchors Us
+                    </h2>
+
+                    <div class="space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+                        <p>
+                            Dear <span class="text-white font-semibold">Bhaiya</span>,
+                        </p>
+                        <p>
+                            Watching you navigate the fascinating intersection of biology, code, and data is truly
+                            inspiring. Where others see endless strings of <span class="font-mono text-bioCyan">A, T, C,
+                                and G</span>, you uncover patterns, breakthroughs, and meaning.
+                        </p>
+                        <p>
+                            Yet beyond all your brilliance as a Bioinformatician, your greatest superpower is being an
+                            extraordinary big brother—always patient, endlessly supportive, and forever leading by
+                            example.
+                        </p>
+                        <p class="text-bioGold font-medium">
+                            May this new year bring you high-impact discoveries, bug-free pipelines, good health, and
+                            boundless happiness!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="pt-6 mt-6 border-t border-slate-800/80 flex items-center justify-between relative z-10">
+                    <div>
+                        <div class="font-mono text-xs text-slate-400">COMPILED_WITH_LOVE_BY</div>
+                        <div class="font-display font-bold text-white">Your Younger Sibling</div>
+                    </div>
+                    <button id="replayMelodyBtn"
+                        class="px-4 py-2 rounded-xl bg-bioGold/15 hover:bg-bioGold/25 border border-bioGold/40 text-bioGold font-mono text-xs font-semibold transition cursor-pointer">
+                        🎵 Replay Birthday Melody
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-slate-800/70 py-8 px-4 text-center">
+        <p class="font-mono text-xs text-slate-400">
+            SEQUENCED FOR <span class="text-bioCyan">BHAIYA</span> • <span class="text-bioGold">27 DECEMBER</span> •
+            100% PURE INSTRUMENTAL MELODY
+        </p>
+    </footer>
+
+    <!-- Lightbox Modal for Viewing Full-Size Memory Frames -->
+    <div id="lightboxModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
+        <div class="max-w-3xl w-full glass-panel rounded-3xl overflow-hidden relative">
+            <button id="closeLightboxBtn"
+                class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-slate-900/80 border border-slate-700 text-white hover:text-bioCyan flex items-center justify-center font-bold cursor-pointer">
+                ✕
+            </button>
+            <div id="lightboxMedia"
+                class="w-full max-h-[72vh] bg-slate-950 flex items-center justify-center overflow-hidden">
+                <!-- Populated dynamically -->
+            </div>
+            <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-900/90">
+                <div>
+                    <div id="lightboxTag" class="font-mono text-xs text-bioCyan">SEQ_01</div>
+                    <div id="lightboxCaption" class="font-display text-lg font-bold text-white">The Mentor</div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="prevPhotoBtn"
+                        class="px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-bioCyan/20 border border-slate-700 hover:border-bioCyan/40 text-white font-mono text-xs transition cursor-pointer">
+                        ← Prev
+                    </button>
+                    <button id="nextPhotoBtn"
+                        class="px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-bioCyan/20 border border-slate-700 hover:border-bioCyan/40 text-white font-mono text-xs transition cursor-pointer">
+                        Next →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Banner (No alert() used) -->
+    <div id="toastBanner"
+        class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="glass-panel border-bioCyan/50 rounded-2xl px-4 py-3 flex items-center gap-3 shadow-2xl">
+            <span class="w-2.5 h-2.5 rounded-full bg-bioCyan animate-pulse"></span>
+            <span id="toastMessage" class="font-mono text-xs text-white">Sequence updated.</span>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * 0. MEMORIES CONFIGURATION (6 DEFAULT IMAGES)
+         * ============================================================================
+         * To use your own 6 photos, simply replace each `image` URL below with your
+         * local filenames (e.g. "photo1.jpg" ... "photo6.jpg") or direct image links!
+         */
+        const MEMORIES = [
+            {
+                id: 0,
+                code: 'SEQ_01 // LOCUS_ALPHA',
+                title: 'The Mentor & Guide',
+                subtitle: 'Always lighting the path forward',
+                image: 'public/images/image1.jpeg',
+                fallback: 'https://placehold.co/1000x750/0d1526/00f5d4?text=SEQ_01+%E2%80%A2+Bhaiya+Photo+1'
+            },
+            {
+                id: 1,
+                code: 'SEQ_02 // BIO_GENIUS',
+                title: 'Unstoppable Mind',
+                subtitle: 'Decoding genomes & big dreams',
+                image: 'public/images/image4.jpeg',
+                fallback: 'https://placehold.co/1000x750/0d1526/ffd166?text=SEQ_02+%E2%80%A2+Bhaiya+Photo+2'
+            },
+            {
+                id: 2,
+                code: 'SEQ_03 // SHARED_LAUGHS',
+                title: 'Best Memories Together',
+                subtitle: 'Unforgettable moments & smiles',
+                image: 'public/images/image3.jpeg',
+                fallback: 'https://placehold.co/1000x750/0d1526/00bbf9?text=SEQ_03+%E2%80%A2+Bhaiya+Photo+3'
+            },
+            {
+                id: 3,
+                code: 'SEQ_04 // BROTHERHOOD',
+                title: 'Strength & Support',
+                subtitle: 'Always in my corner, no matter what',
+                image: 'public/images/image2.jpeg',
+                fallback: 'https://placehold.co/1000x750/0d1526/00f5d4?text=SEQ_04+%E2%80%A2+Bhaiya+Photo+4'
+            },
+            {
+                id: 4,
+                code: 'SEQ_05 // DATA_VOYAGER',
+                title: 'Explorer at Heart',
+                subtitle: 'Curiosity that knows no bounds',
+                image: 'public/images/image5.jpeg',
+                fallback: 'https://placehold.co/1000x750/0d1526/ffd166?text=SEQ_05+%E2%80%A2+Bhaiya+Photo+5'
+            },
+            {
+                id: 5,
+                code: 'SEQ_06 // 27_DECEMBER',
+                title: 'Birthday Legend',
+                subtitle: 'Cheers to another milestone year!',
+                image: 'public/images/image6.jpeg',
+                fallback: 'https://placehold.co/1000x750/0d1526/00bbf9?text=SEQ_06+%E2%80%A2+Bhaiya+Photo+6'
+            }
+        ];
+
+        /**
+         * ============================================================================
+         * 1. PURE INSTRUMENTAL WEB AUDIO API SYNTHESIZER ("MELODY ONLY" - NO VOCALS)
+         * ============================================================================
+         * Generates a warm, crystalline music-box + soft ambient pad arrangement of
+         * "Happy Birthday to You" using pure Web Audio oscillators & envelope shaping.
+         */
+        class BirthdayMelodySynth {
+            constructor() {
+                this.ctx = null;
+                this.masterGain = null;
+                this.isPlaying = false;
+                this.loopTimer = null;
+                this.noteTimers = [];
+                this.volume = 0.55;
+
+                // Frequencies (Hz) for Warm Music Box Arrangement in F Major / C Major blend
+                // Using C5 as tonic for bright, warm celesta-like clarity
+                const N = {
+                    G4: 392.00,
+                    A4: 440.00,
+                    B4: 493.88,
+                    C5: 523.25,
+                    D5: 587.33,
+                    E5: 659.25,
+                    F5: 698.46,
+                    G5: 783.99,
+                    // Warm harmonic bass/pad notes
+                    C3: 130.81,
+                    F3: 174.61,
+                    G3: 196.00
+                };
+
+                // "Happy Birthday" pure melody sequence: [noteFreq, durationInBeats, harmonyFreq]
+                this.score = [
+                    // "Hap-py Birth-day to you"
+                    [N.G4, 0.75, null],
+                    [N.G4, 0.25, null],
+                    [N.A4, 1.0, N.C3],
+                    [N.G4, 1.0, null],
+                    [N.C5, 1.0, N.G3],
+                    [N.B4, 2.0, N.G3],
+
+                    // "Hap-py Birth-day to you"
+                    [N.G4, 0.75, null],
+                    [N.G4, 0.25, null],
+                    [N.A4, 1.0, N.G3],
+                    [N.G4, 1.0, null],
+                    [N.D5, 1.0, N.C3],
+                    [N.C5, 2.0, N.C3],
+
+                    // "Hap-py Birth-day dear Bhai-ya"
+                    [N.G4, 0.75, null],
+                    [N.G4, 0.25, null],
+                    [N.G5, 1.0, N.C3],
+                    [N.E5, 1.0, null],
+                    [N.C5, 1.0, N.F3],
+                    [N.B4, 1.0, null],
+                    [N.A4, 2.0, N.F3],
+
+                    // "Hap-py Birth-day to you!"
+                    [N.F5, 0.75, null],
+                    [N.F5, 0.25, null],
+                    [N.E5, 1.0, N.C3],
+                    [N.C5, 1.0, null],
+                    [N.D5, 1.0, N.G3],
+                    [N.C5, 2.8, N.C3]
+                ];
+
+                this.beatDuration = 0.46; // Gentle, expressive tempo (~130 BPM 3/4 waltz feel)
+            }
+
+            initContext() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioCtx();
+                    this.masterGain = this.ctx.createGain();
+                    this.masterGain.gain.value = this.volume;
+                    this.masterGain.connect(this.ctx.destination);
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            setVolume(val) {
+                this.volume = parseFloat(val);
+                if (this.masterGain && this.ctx) {
+                    this.masterGain.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.03);
+                }
+            }
+
+            playMusicBoxNote(freq, startTime, duration, isHarmony = false) {
+                if (!this.ctx) return;
+
+                // Primary pure sine bell tone
+                const osc1 = this.ctx.createOscillator();
+                // Subtle octave overtone for crystalline music-box shimmer
+                const osc2 = this.ctx.createOscillator();
+                const noteGain = this.ctx.createGain();
+                const overtoneGain = this.ctx.createGain();
+
+                osc1.type = 'sine';
+                osc1.frequency.setValueAtTime(freq, startTime);
+
+                osc2.type = 'triangle';
+                osc2.frequency.setValueAtTime(isHarmony ? freq * 1.5 : freq * 2, startTime);
+
+                const peakGain = isHarmony ? 0.14 : 0.34;
+                overtoneGain.gain.value = isHarmony ? 0.03 : 0.07;
+
+                // Bell-like attack & silky exponential decay
+                noteGain.gain.setValueAtTime(0.0001, startTime);
+                noteGain.gain.linearRampToValueAtTime(peakGain, startTime + 0.025);
+                noteGain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration * 1.45);
+
+                osc1.connect(noteGain);
+                osc2.connect(overtoneGain);
+                overtoneGain.connect(noteGain);
+                noteGain.connect(this.masterGain);
+
+                osc1.start(startTime);
+                osc2.start(startTime);
+                osc1.stop(startTime + duration * 1.5);
+                osc2.stop(startTime + duration * 1.5);
+            }
+
+            scheduleSequence() {
+                if (!this.isPlaying) return;
+                this.initContext();
+
+                let cursor = this.ctx.currentTime + 0.08;
+                let totalSeconds = 0;
+
+                this.score.forEach(([freq, beats, harmonyFreq]) => {
+                    const dur = beats * this.beatDuration;
+                    this.playMusicBoxNote(freq, cursor, dur, false);
+                    if (harmonyFreq) {
+                        this.playMusicBoxNote(harmonyFreq, cursor, dur * 1.8, true);
+                    }
+                    cursor += dur;
+                    totalSeconds += dur;
+                });
+
+                // Loop smoothly after a brief 1.4s pause
+                this.loopTimer = setTimeout(() => {
+                    if (this.isPlaying) {
+                        this.scheduleSequence();
+                    }
+                }, (totalSeconds + 1.4) * 1000);
+            }
+
+            start() {
+                this.initContext();
+                if (this.isPlaying) return;
+                this.isPlaying = true;
+                this.scheduleSequence();
+                this.updateUI();
+            }
+
+            stop() {
+                this.isPlaying = false;
+                if (this.loopTimer) {
+                    clearTimeout(this.loopTimer);
+                    this.loopTimer = null;
+                }
+                this.updateUI();
+            }
+
+            toggle() {
+                if (this.isPlaying) {
+                    this.stop();
+                } else {
+                    this.start();
+                }
+            }
+
+            restart() {
+                this.stop();
+                setTimeout(() => this.start(), 80);
+            }
+
+            updateUI() {
+                const eq = document.getElementById('eqVisualizer');
+                const playIcon = document.getElementById('playIcon');
+                const statusText = document.getElementById('melodyStatusText');
+
+                if (this.isPlaying) {
+                    eq.classList.remove('eq-paused');
+                    playIcon.textContent = '⏸ Pause';
+                    if (statusText) statusText.textContent = 'Melody: Playing';
+                } else {
+                    eq.classList.add('eq-paused');
+                    playIcon.textContent = '▶ Play';
+                    if (statusText) statusText.textContent = 'Melody: Paused';
+                }
+            }
+        }
+
+        const melodySynth = new BirthdayMelodySynth();
+
+        /**
+         * ============================================================================
+         * 2. INTERACTIVE 3D-STYLE DNA DOUBLE HELIX & PARTICLE CANVAS
+         * ============================================================================
+         */
+        function initDnaCanvas() {
+            const canvas = document.getElementById('dnaCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            let width = (canvas.width = window.innerWidth);
+            let height = (canvas.height = window.innerHeight);
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            // Ambient floating genomic data particles
+            const particles = Array.from({length: 42}, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 1.8 + 0.6,
+                vx: (Math.random() - 0.5) * 0.35,
+                vy: (Math.random() - 0.5) * 0.35,
+                color: Math.random() > 0.3 ? 'rgba(0, 245, 212, 0.35)' : 'rgba(255, 209, 102, 0.3)'
+            }));
+
+            let phase = 0;
+
+            function renderHelix() {
+                ctx.clearRect(0, 0, width, height);
+
+                // Draw background ambient particles
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0) p.x = width;
+                    if (p.x > width) p.x = 0;
+                    if (p.y < 0) p.y = height;
+                    if (p.y > height) p.y = 0;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.fill();
+                });
+
+                // Render graceful vertical DNA double helix along right & left margins
+                const helixCenters = width > 900 ? [width * 0.1, width * 0.9] : [width * 0.86];
+                const amplitude = width > 640 ? 46 : 28;
+                const spacing = 26;
+                const rows = Math.ceil(height / spacing) + 2;
+
+                helixCenters.forEach((centerX, hIdx) => {
+                    const offsetPhase = hIdx * Math.PI;
+
+                    for (let i = -1; i < rows; i++) {
+                        const y = i * spacing;
+                        const angle = i * 0.28 + phase + offsetPhase;
+
+                        const x1 = centerX + Math.sin(angle) * amplitude;
+                        const x2 = centerX + Math.sin(angle + Math.PI) * amplitude;
+                        const z1 = Math.cos(angle);
+                        const z2 = Math.cos(angle + Math.PI);
+
+                        // Base-pair rung connecting the two strands
+                        ctx.beginPath();
+                        ctx.moveTo(x1, y);
+                        ctx.lineTo(x2, y);
+                        ctx.strokeStyle = 'rgba(0, 187, 249, 0.14)';
+                        ctx.lineWidth = 1.2;
+                        ctx.stroke();
+
+                        // Strand 1 node (Bioluminescent Cyan)
+                        const r1 = 2.6 + z1 * 1.1;
+                        ctx.beginPath();
+                        ctx.arc(x1, y, Math.max(1.2, r1), 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(0, 245, 212, ${0.22 + (z1 + 1) * 0.22})`;
+                        ctx.fill();
+
+                        // Strand 2 node (Warm Gold / Azure)
+                        const r2 = 2.6 + z2 * 1.1;
+                        ctx.beginPath();
+                        ctx.arc(x2, y, Math.max(1.2, r2), 0, Math.PI * 2);
+                        ctx.fillStyle = i % 3 === 0
+                            ? `rgba(255, 209, 102, ${0.24 + (z2 + 1) * 0.22})`
+                            : `rgba(0, 187, 249, ${0.22 + (z2 + 1) * 0.22})`;
+                        ctx.fill();
+                    }
+                });
+
+                phase += 0.018;
+                requestAnimationFrame(renderHelix);
+            }
+
+            renderHelix();
+        }
+
+        /**
+         * ============================================================================
+         * 3. HERO DNA BASE-PAIR BANNER & LIVE DECEMBER 27 TELEMETRY COUNTDOWN
+         * ============================================================================
+         */
+        function initHeroSequenceAndCountdown() {
+            // Render glowing base pairs in the hero genomic banner
+            const seqContainer = document.getElementById('heroDnaSequence');
+            if (seqContainer) {
+                const pairs = [
+                    ['A', 'T'], ['T', 'A'], ['G', 'C'],
+                    ['2', '7'], ['D', 'E'], ['C', 'G'],
+                    ['B', 'R'], ['O', 'S'], ['T', 'A']
+                ];
+                seqContainer.innerHTML = pairs.map(([top, bottom], idx) => {
+                    const isHighlight = idx >= 3 && idx <= 5;
+                    return `
+                        <div class="rounded-xl py-2 px-1 bg-slate-950/75 border ${isHighlight ? 'border-bioGold/45 shadow-[0_0_15px_rgba(255,209,102,0.18)]' : 'border-slate-800'} flex flex-col items-center justify-center gap-1">
+                            <span class="${isHighlight ? 'text-bioGold' : 'text-bioCyan'}">${top}</span>
+                            <span class="w-3 h-[1px] bg-slate-700"></span>
+                            <span class="${isHighlight ? 'text-white' : 'text-bioBlue'}">${bottom}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Live Countdown to December 27
+            const display = document.getElementById('countdownDisplay');
+            if (!display) return;
+
+            function updateCountdown() {
+                const now = new Date();
+                const currentYear = now.getFullYear();
+
+                // Check if today is December 27
+                if (now.getMonth() === 11 && now.getDate() === 27) {
+                    display.innerHTML = `<span class="text-bioGold">🎉 TODAY IS 27 DEC — HAPPY BIRTHDAY BHAIYA! 🎉</span>`;
+                    return;
+                }
+
+                let target = new Date(currentYear, 11, 27, 0, 0, 0);
+                if (now > target) {
+                    target = new Date(currentYear + 1, 11, 27, 0, 0, 0);
+                }
+
+                const diff = target - now;
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const mins = Math.floor((diff / 1000 / 60) % 60);
+                const secs = Math.floor((diff / 1000) % 60);
+
+                const pad = n => String(n).padStart(2, '0');
+                display.innerHTML = `<span class="text-bioCyan">${days}d</span> : <span class="text-white">${pad(hours)}h</span> : <span class="text-white">${pad(mins)}m</span> : <span class="text-bioGold">${pad(secs)}s</span> <span class="text-xs font-normal text-slate-400">until 27 Dec</span>`;
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        }
+
+        /**
+         * ============================================================================
+         * 4. 6-PHOTO MEMORY SEQUENCE GALLERY & LIGHTBOX
+         * ============================================================================
+         */
+        let activeLightboxIndex = 0;
+
+        function renderPhotoGallery() {
+            const grid = document.getElementById('photoGrid');
+            grid.innerHTML = MEMORIES.map((frame, idx) => `
+                <article class="photo-card glass-panel rounded-3xl overflow-hidden flex flex-col justify-between relative group min-h-[290px] sm:min-h-[320px]">
+                    <!-- Default Pre-Loaded Image with Graceful Fallback -->
+                    <img
+                        src="${frame.image}"
+                        alt="${frame.title}"
+                        onerror="this.onerror=null; this.src='${frame.fallback}';"
+                        onclick="openLightbox(${idx})"
+                        class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105 cursor-pointer"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#050912] via-[#050912]/40 to-transparent pointer-events-none"></div>
+
+                    <!-- Top Bar: Sequence Tag & Full-Screen Expand Button -->
+                    <div class="relative z-10 p-4 flex items-center justify-between gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-950/75 backdrop-blur-md border border-slate-700/70 font-mono text-[10px] text-bioCyan">
+                            ${frame.code}
+                        </span>
+
+                        <button onclick="openLightbox(${idx})" class="w-8 h-8 rounded-lg bg-slate-950/80 hover:bg-bioGold hover:text-slate-950 border border-slate-700 text-xs text-white flex items-center justify-center transition cursor-pointer" title="Expand Full Screen">
+                            ⤢
+                        </button>
+                    </div>
+
+                    <!-- Bottom Bar: Editable Caption -->
+                    <div class="relative z-10 p-5 mt-auto">
+                        <h3 contenteditable="true" onblur="updateFrameTitle(${idx}, this.innerText)" class="font-display text-lg sm:text-xl font-bold text-white outline-none focus:text-bioCyan transition" title="Click to edit title">
+                            ${frame.title}
+                        </h3>
+                        <p contenteditable="true" onblur="updateFrameSubtitle(${idx}, this.innerText)" class="text-xs sm:text-sm text-slate-300 outline-none focus:text-bioGold transition" title="Click to edit subtitle">
+                            ${frame.subtitle}
+                        </p>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function updateFrameTitle(index, newTitle) {
+            const clean = newTitle.trim();
+            if (clean) MEMORIES[index].title = clean;
+        }
+
+        function updateFrameSubtitle(index, newSub) {
+            const clean = newSub.trim();
+            if (clean) MEMORIES[index].subtitle = clean;
+        }
+
+        function openLightbox(index) {
+            activeLightboxIndex = index;
+            const frame = MEMORIES[index];
+
+            const modal = document.getElementById('lightboxModal');
+            const media = document.getElementById('lightboxMedia');
+            document.getElementById('lightboxTag').textContent = frame.code;
+            document.getElementById('lightboxCaption').textContent = `${frame.title} — ${frame.subtitle}`;
+
+            media.innerHTML = `<img src="${frame.image}" alt="${frame.title}" onerror="this.onerror=null; this.src='${frame.fallback}';" class="max-h-[70vh] w-auto object-contain">`;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function navigateLightbox(step) {
+            const nextIndex = (activeLightboxIndex + step + MEMORIES.length) % MEMORIES.length;
+            openLightbox(nextIndex);
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightboxModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /**
+         * ============================================================================
+         * 5. INTERACTIVE CODON DECODER DATA & LOGIC
+         * ============================================================================
+         */
+        const codonDatabase = [
+            {
+                codon: 'ATG',
+                tag: 'CODON: ATG [START_CODON]',
+                title: 'Always The Guide',
+                desc: 'Just like the universal start codon ATG initiates every protein synthesis, your wisdom kicks off every great milestone in our lives.'
+            },
+            {
+                codon: 'CGT',
+                tag: 'CODON: CGT [ARGININE // LOGIC]',
+                title: 'Coding & Genomics Titan',
+                desc: 'Turning massive biological datasets into crystal-clear discoveries—effortlessly bridging algorithms, Python/R scripts, and life sciences.'
+            },
+            {
+                codon: 'GAA',
+                tag: 'CODON: GAA [GLUTAMATE // HEART]',
+                title: 'Greatest Brother Alive',
+                desc: 'Steady under pressure, generous with your time, and always ready with the right advice when it matters most.'
+            },
+            {
+                codon: 'DEC',
+                tag: 'LOCUS: 27_DEC [ORIGIN]',
+                title: 'December 27 Icon',
+                desc: 'A rare genetic sequence unlocked on December 27—combining razor-sharp intellect with warmth, humor, and humility.'
+            },
+            {
+                codon: 'TAC',
+                tag: 'CODON: TAC [TYROSINE // VISION]',
+                title: 'Trailblazer & Innovator',
+                desc: 'Always looking ahead to the next frontier in computational biology and inspiring everyone around you to aim higher.'
+            },
+            {
+                codon: 'TAA',
+                tag: 'CODON: TAA [CELEBRATION_SIGNAL]',
+                title: 'Toast to Amazing Adventures',
+                desc: 'Terminating all stress today—activating pure celebration, good health, and an extraordinary year ahead!'
+            }
+        ];
+
+        function initCodonDecoder() {
+            const grid = document.getElementById('codonGrid');
+            grid.innerHTML = codonDatabase.map((item, idx) => `
+                <button data-idx="${idx}" class="codon-btn ${idx === 0 ? 'active' : ''} p-3 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-bioCyan/60 text-left transition cursor-pointer">
+                    <div class="font-mono text-base font-bold text-bioCyan">${item.codon}</div>
+                    <div class="text-[11px] text-slate-400 truncate">${item.title}</div>
+                </button>
+            `).join('');
+
+            grid.querySelectorAll('.codon-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = parseInt(btn.getAttribute('data-idx'), 10);
+                    const data = codonDatabase[idx];
+
+                    grid.querySelectorAll('.codon-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    document.getElementById('codonHeaderTag').textContent = data.tag;
+                    document.getElementById('codonTitle').textContent = data.title;
+                    document.getElementById('codonDescription').textContent = data.desc;
+                });
+            });
+        }
+
+        /**
+         * ============================================================================
+         * 6. BIOLUMINESCENT & GOLDEN CONFETTI CELEBRATION ENGINE
+         * ============================================================================
+         */
+        function triggerCelebrationBurst() {
+            const canvas = document.getElementById('confettiCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = ['#00f5d4', '#00bbf9', '#ffd166', '#ffffff', '#9b5de5'];
+            const pieces = [];
+
+            for (let i = 0; i < 130; i++) {
+                pieces.push({
+                    x: canvas.width * (0.2 + Math.random() * 0.6),
+                    y: canvas.height * 0.45,
+                    vx: (Math.random() - 0.5) * 14,
+                    vy: (Math.random() - 0.85) * 15,
+                    size: Math.random() * 7 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * 360,
+                    vRot: (Math.random() - 0.5) * 12,
+                    alpha: 1
+                });
+            }
+
+            function animateConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let active = false;
+
+                pieces.forEach(p => {
+                    if (p.alpha <= 0.02) return;
+                    active = true;
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.34; // Gravity
+                    p.vx *= 0.985;
+                    p.rotation += p.vRot;
+                    p.alpha -= 0.011;
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rotation * Math.PI) / 180);
+                    ctx.globalAlpha = Math.max(0, p.alpha);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                    ctx.restore();
+                });
+
+                if (active) {
+                    requestAnimationFrame(animateConfetti);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+
+            animateConfetti();
+        }
+
+        function showToast(msg) {
+            const banner = document.getElementById('toastBanner');
+            document.getElementById('toastMessage').textContent = msg;
+            banner.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                banner.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        /**
+         * ============================================================================
+         * 7. INITIALIZATION & EVENT LISTENERS
+         * ============================================================================
+         */
+        window.addEventListener('DOMContentLoaded', () => {
+            initDnaCanvas();
+            initHeroSequenceAndCountdown();
+            renderPhotoGallery();
+            initCodonDecoder();
+
+            // Unlock Overlay Button -> Starts pure instrumental melody & bursts confetti
+            document.getElementById('unlockBtn').addEventListener('click', () => {
+                const overlay = document.getElementById('entryOverlay');
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+                setTimeout(() => overlay.remove(), 700);
+
+                melodySynth.start();
+                triggerCelebrationBurst();
+                showToast('Sequence Unlocked! Playing Instrumental Birthday Melody 🎵');
+            });
+
+            // Audio Controls
+            document.getElementById('toggleAudioBtn').addEventListener('click', () => {
+                melodySynth.toggle();
+            });
+
+            document.getElementById('volumeSlider').addEventListener('input', (e) => {
+                melodySynth.setVolume(e.target.value);
+            });
+
+            document.getElementById('replayMelodyBtn').addEventListener('click', () => {
+                melodySynth.restart();
+                triggerCelebrationBurst();
+                showToast('Replaying Birthday Melody...');
+            });
+
+            // Celebration Simulation Button
+            document.getElementById('celebrateBtn').addEventListener('click', () => {
+                triggerCelebrationBurst();
+                if (!melodySynth.isPlaying) {
+                    melodySynth.start();
+                }
+                showToast('Happy Birthday Bhaiya! Simulation Running ✨');
+            });
+
+            // Lightbox Controls & Navigation
+            document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+            document.getElementById('prevPhotoBtn').addEventListener('click', () => navigateLightbox(-1));
+            document.getElementById('nextPhotoBtn').addEventListener('click', () => navigateLightbox(1));
+            document.getElementById('lightboxModal').addEventListener('click', (e) => {
+                if (e.target.id === 'lightboxModal') closeLightbox();
+            });
+            document.addEventListener('keydown', (e) => {
+                const modal = document.getElementById('lightboxModal');
+                if (modal.classList.contains('hidden')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') navigateLightbox(-1);
+                if (e.key === 'ArrowRight') navigateLightbox(1);
+            });
+        });
+    </script>
+</body>
+
+</html>
